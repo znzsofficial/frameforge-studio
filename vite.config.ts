@@ -2,8 +2,10 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { resolve } from 'node:path';
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [svelte(), cloudflare()],
   server: {
     headers: {
       'Cross-Origin-Opener-Policy': 'same-origin',
